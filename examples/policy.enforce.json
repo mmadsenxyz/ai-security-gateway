@@ -1,0 +1,13 @@
+{
+    "version": "0.1",
+    "mode": "enforce",
+    "max_hop_depth": 3,
+    "max_fanout_per_lineage": 5,
+    "max_unique_destinations": 2,
+    "window_seconds": 60,
+    "allow_scope_expansion": false,
+    "on_trip": "revoke_and_freeze",
+    "allowed_destinations": [
+        "api.docs.internal"
+    ]
+}

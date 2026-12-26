@@ -1,0 +1,14 @@
+{
+    "version": "0.1",
+    "mode": "shadow",
+    "max_hop_depth": 3,
+    "max_fanout_per_lineage": 10,
+    "max_unique_destinations": 5,
+    "window_seconds": 60,
+    "allow_scope_expansion": false,
+    "on_trip": "quarantine_lineage",
+    "allowed_destinations": [
+        "api.docs.internal",
+        "hooks.example.com"
+    ]
+}

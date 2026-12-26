@@ -1,0 +1,65 @@
+{
+    "$schema": "https://json-schema.org/draft/2020-12/schema",
+    "$id": "https://github.com/mmadsenxyz/ai-security-gateway/spec/lineage-policy.v0.1.json",
+    "title": "AI Security Gateway Lineage Policy v0.1",
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+        "version",
+        "mode",
+        "max_hop_depth",
+        "max_fanout_per_lineage",
+        "window_seconds",
+        "allow_scope_expansion",
+        "on_trip",
+        "allowed_destinations"
+    ],
+    "properties": {
+        "version": {
+            "type": "string",
+            "const": "0.1"
+        },
+        "mode": {
+            "type": "string",
+            "enum": [
+                "shadow",
+                "enforce"
+            ]
+        },
+        "max_hop_depth": {
+            "type": "integer",
+            "minimum": 0
+        },
+        "max_fanout_per_lineage": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "max_unique_destinations": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "window_seconds": {
+            "type": "integer",
+            "minimum": 1
+        },
+        "allow_scope_expansion": {
+            "type": "boolean"
+        },
+        "on_trip": {
+            "type": "string",
+            "enum": [
+                "revoke_and_freeze",
+                "quarantine_lineage",
+                "alert_only"
+            ]
+        },
+        "allowed_destinations": {
+            "type": "array",
+            "items": {
+                "type": "string",
+                "minLength": 1
+            },
+            "uniqueItems": true
+        }
+    }
+}
