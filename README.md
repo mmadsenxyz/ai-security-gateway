@@ -1,5 +1,7 @@
 # ai-security-gateway
-
+<p align="center">
+  <img width="300px" src="ai-security-gateway-logo.png" alt="AI Security Gateway" width="100%">
+</p>
 An AI Security Gateway (Apache 2.0) to protect the internet against AI agent self-propagation ("Super Worms") via lineage tracking, hop-depth and fan-out enforcement, destination allowlists, and circuit breakers.
 Original concept and code of limiting access to AI over the internet - by Mark V Madsen © 2026
 
