@@ -1,28 +1,36 @@
 # ai-security-gateway
-An AI Secure Gateway to protect the internet.
-v0.1.0 — Initial Reference Baseline
 
-First public baseline of AI Security Gateway (Apache 2.0), establishing the policy contract, conformance matrix, Go reference proxy, and CI checks for early forks and experimentation.
-Highlights
+An AI Security Gateway (Apache 2.0) to protect the internet against AI agent self-propagation ("Super Worms") via lineage tracking, hop-depth and fan-out enforcement, destination allowlists, and circuit breakers.
 
-    Policy Spec & Examples (spec/, examples/): Added spec/lineage-policy.v0.1.json (covering mode, hop depth, fan-out limits, rolling windows, destination allowlists, and on_trip breaker actions) along with validated examples/policy.shadow.json and examples/policy.enforce.json.
+## Repository Layout
 
-    Conformance Matrix (conformance/): Added conformance/test-matrix.v0.1.md defining scenarios CT-01 (recursive sub-agent spawn & header spoofing), CT-02 (exfiltration/allowlist containment), and CT-03 (bounded fan-out).
+- `spec/` — JSON policy schema (`lineage-policy.v0.1.json`) and threat-model contracts.
+- `conformance/` — Conformance test matrix (`test-matrix.v0.1.md`, scenarios `CT-01`–`CT-03`).
+- `gateway/` — Go HTTP policy proxy (`main.go`, `main_test.go`, `go.mod`).
+- `examples/` — Concrete policy configs (`policy.shadow.json`, `policy.enforce.json`).
 
-    Go Gateway (gateway/): Implemented the HTTP proxy baseline with untrusted header stripping, HMAC-SHA256 lineage signing, per-lineage window/fan-out/destination tracking, structured JSON telemetry (slog), and unit tests.
+## Quickstart
 
-    Shadow & Enforce Modes:
+Run verification checks from the repo root:
 
-        shadow: logs policy denials and returns 202 Accepted with X-Gateway-Shadow-Decision for safe rollout observation.
+```bash
+make check-json
+make vet
+make test
+make build
 
-        enforce: blocks violations with 403 Forbidden and trips circuit breakers (revoke_and_freeze / quarantine_lineage).
+## Configuration
 
-    Tooling & CI (.github/workflows/ci.yml, Makefile, .gitignore): Added JSON validation, go vet, go test -race, and binary build checks.
+| Variable | Default | Purpose |
+| --- | --- | --- |
+| `GATEWAY_POLICY_PATH` | `examples/policy.enforce.json` | Path to the JSON lineage policy file |
+| `GATEWAY_LISTEN_ADDR` | `127.0.0.1:8080` | Address and port the gateway listens on |
+| `GATEWAY_SIGNING_KEY` | Dev-only fallback | HMAC-SHA256 key used to sign lineage headers |
 
-Known Limitations (v0.1.0)
+## Contributing & Security
 
-    Lineage state is in-memory only (not shared across replicas).
+See [`CONTRIBUTING.md`](CONTRIBUTING.md) for local checks and how to add new conformance test scenarios (`CT-XX`). Please report security vulnerabilities via GitHub Security Advisories or by opening an issue if it is a non-sensitive spec bug.
 
-    No reverse-proxy upstream forwarding or out-of-band credential broker integration yet.
+## License
 
-    Uses a dev-only signing key fallback unless GATEWAY_SIGNING_KEY is provided; gateway/go.mod may still need a module-path sync to your fork/org.
+Licensed under the [Apache License 2.0](LICENSE).
